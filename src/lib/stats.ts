@@ -1,4 +1,6 @@
+import { itemKey } from "./deck";
 import type { ReviewEntry } from "./progress-store";
+import type { Progress } from "./srs";
 
 /** Local calendar day as YYYY-MM-DD for an ISO timestamp. */
 function dayOf(iso: string): string {
@@ -29,4 +31,14 @@ export function streak(reviews: readonly ReviewEntry[], today: string): number {
 
 export function reviewedOn(reviews: readonly ReviewEntry[], day: string): number {
   return reviews.filter((r) => dayOf(r.at) === day).length;
+}
+
+const WORD_PREFIX = itemKey("word", "");
+
+/**
+ * Words you know: vocabulary items whose last answer (in Cards or daily practice) was "I know it".
+ * A word you then miss drops out until you know it again.
+ */
+export function wordsKnown(progress: Progress): number {
+  return Object.entries(progress.items).filter(([key, item]) => key.startsWith(WORD_PREFIX) && item.state === "review").length;
 }

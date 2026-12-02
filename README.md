@@ -51,6 +51,10 @@ the word list, example sentences and stories (no AI, so it's free and works offl
 Planner: `src/lib/daily.ts` (pure, tested in `daily.test.ts`); lesson state: `src/lib/daily-store.ts`;
 screens: `src/components/today/`.
 
+**Words known.** The top-right corner of every tab shows how many words you know: words whose last
+answer, in Cards or daily practice, was "I know it". Missing a word takes it off the count until you
+know it again.
+
 ## Flashcards
 
 Tap **New session** and choose what to study (Words, Sentences, Grammar, Verbs or your chat Mistakes,
