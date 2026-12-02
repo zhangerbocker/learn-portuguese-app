@@ -84,3 +84,40 @@ describe("diffSentences", () => {
     expect(render("Minha mother é legal", "Minha mãe é legal")).toBe("Minha -mother +mãe é legal");
   });
 });
+
+describe("checkAnswer leniency", () => {
+  it("lets a sentence's leading article be left out, as on word cards", () => {
+    expect(checkAnswer("futebol é legal", "O futebol é legal.")).toMatchObject({ correct: true, exact: false });
+    expect(checkAnswer("o futebol é legal", "O futebol é legal.")).toMatchObject({ correct: true, exact: true });
+    expect(checkAnswer("casas são grandes", "As casas são grandes.").correct).toBe(true);
+  });
+
+  it("doesn't accept a wrong or added article, or drop one that isn't an article", () => {
+    expect(checkAnswer("a futebol é legal", "O futebol é legal.").correct).toBe(false);
+    expect(checkAnswer("o casa", "a casa", ["casa"]).correct).toBe(false);
+    expect(checkAnswer("gente vai à praia", "A gente vai à praia.").correct).toBe(false);
+    expect(checkAnswer("que você quer", "O que você quer?").correct).toBe(false);
+  });
+
+  it("only drops the article at the start", () => {
+    expect(checkAnswer("eu vi filme", "Eu vi o filme.").correct).toBe(false);
+  });
+
+  it("accepts the same form of a synonym", () => {
+    expect(checkAnswer("Vamos assistir um filme hoje?", "Vamos ver um filme hoje?")).toMatchObject({ correct: true, exact: false });
+    expect(checkAnswer("Ontem eu assisti um filme", "Ontem eu vi um filme.").correct).toBe(true);
+    expect(checkAnswer("Ela terminou o trabalho", "Ela acabou o trabalho.").correct).toBe(true);
+    expect(checkAnswer("as praias são lindas", "As praias são bonitas.").correct).toBe(true);
+    expect(checkAnswer("Eu apenas quero água", "Eu só quero água.").correct).toBe(true);
+  });
+
+  it("needs the synonym in the same tense and person", () => {
+    expect(checkAnswer("Ontem eu assistiu um filme", "Ontem eu vi um filme.").correct).toBe(false);
+    expect(checkAnswer("as praias são linda", "As praias são bonitas.").correct).toBe(false);
+  });
+
+  it("combines synonyms, a dropped article and missing accents", () => {
+    expect(checkAnswer("menino coloca o livro na mesa", "O garoto põe o livro na mesa.").correct).toBe(true);
+    expect(checkAnswer("voces vao assistir o jogo", "Vocês vão ver o jogo.")).toMatchObject({ correct: false, accentsOnly: true });
+  });
+});

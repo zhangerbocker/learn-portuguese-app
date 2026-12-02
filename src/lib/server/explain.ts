@@ -38,7 +38,7 @@ The learner tapped a word while practicing and wants to understand it.
 - Answer in English, in at most 120 words. Plain text: no headings or tables; "- " for a short list is fine; use *asterisks* only to mark Portuguese words.
 - Explain what the word means in the given sentence, what kind of word it is, and when and how Brazilians use it (register: everyday speech vs. formal or written), including common alternatives if natural speech prefers one.
 - Give one or two short Portuguese examples with English translations.
-- Brazilian usage. Be accurate; if a question goes beyond the word, answer briefly and helpfully.`;
+- Brazilian usage as spoken in São Paulo. When Brazilian regions differ (vocabulary, prepositions, articles), follow São Paulo (paulistano) usage, e.g. city names without an article: em São Paulo, de Campinas. Be accurate; if a question goes beyond the word, answer briefly and helpfully.`;
 }
 
 function userMessage(request: ExplainRequest, question: string): string {

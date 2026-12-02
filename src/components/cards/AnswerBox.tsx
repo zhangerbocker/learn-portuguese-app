@@ -61,6 +61,11 @@ export function AnswerResult({ typed, expected, accentsOptional }: { typed: stri
           {expected.pt} <span className="font-sans text-xs text-stone-500">with accents</span>
         </p>
       )}
+      {result.correct && !result.accentsOnly && !result.exact && (
+        <p className="font-pt mt-1 text-lg">
+          {expected.pt} <span className="font-sans text-xs text-stone-500">also right</span>
+        </p>
+      )}
       {!result.correct && (
         <>
           <p className="font-pt mt-1 text-xl">

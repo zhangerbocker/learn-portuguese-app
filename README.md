@@ -88,6 +88,10 @@ Card types (keys in `src/lib/deck.ts`):
 - **Missing accents count as correct** (settings, on by default): a typed answer or chat message that only
   misses accents (nao, cafe) counts as right, and the accented spelling is shown. Turn it off to have
   accent slips flagged in cards and saved as chat mistakes.
+- **Flexible typed answers** (cards and daily practice): a sentence's leading article can be left out
+  ("Futebol é legal" for "O futebol é legal"; a wrong article still counts as wrong), and synonyms count
+  in the same tense and person ("Assisti um filme" for "Vi um filme"). The synonym pairs are in
+  `data/synonyms.json`; when your wording differs, the model answer is shown as "also right".
 - Audio uses the browser's pt-BR voice.
 
 ## Reading
@@ -103,7 +107,7 @@ Card types (keys in `src/lib/deck.ts`):
 
 ## Chat
 
-Pick a level and a scenario (a padaria in São Paulo, weekend plans, work, family, getting around Rio). The
+Pick a level and a scenario (a padaria in São Paulo, weekend plans, work, family, getting around São Paulo). The
 partner replies in simple Brazilian Portuguese within your level's words; every message you send is
 checked, mistakes (including missing accents and gender agreement) become flashcards, and English words
 you used for gaps are looked up. "End chat" shows a summary.

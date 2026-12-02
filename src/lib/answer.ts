@@ -1,3 +1,5 @@
+import { synonymous } from "./synonyms";
+
 /** Lowercase, composed accents, no punctuation, single spaces: so answers compare fairly. */
 function normalize(text: string): string {
   return text
@@ -16,10 +18,37 @@ export function stripAccents(text: string): string {
 /** "accent": the same word with different accents (cafe → café), shown in its corrected form. */
 export type DiffPart = { text: string; status: "same" | "missing" | "extra" | "accent" };
 
+// A leading definite article can be left out: "Futebol é legal" for "O futebol é legal". (Not added:
+// the answer can't tell o from a, so "o casa" stays wrong.)
+const ARTICLES = new Set(["o", "a", "os", "as"]);
+// …but not where it isn't the article: a gente (we), o que (what).
+const NOT_AN_ARTICLE_BEFORE = new Set(["gente", "que"]);
+
+function withoutArticle(words: readonly string[]): readonly string[] | null {
+  return words.length > 1 && ARTICLES.has(words[0]) && !NOT_AN_ARTICLE_BEFORE.has(words[1]) ? words.slice(1) : null;
+}
+
+/**
+ * Whether two normalized answers say the same thing, word for word: each word is the same or the
+ * same form of a synonym (vi / assisti), and the expected answer's leading article may be left
+ * out. With `ignoreAccents`, accents don't matter either.
+ */
+function sameAnswer(typed: string, expected: string, ignoreAccents: boolean): boolean {
+  const fold = ignoreAccents ? stripAccents : (w: string) => w;
+  const t = typed.split(" ").map(fold);
+  const e = expected.split(" ").map(fold);
+  const same = (a: readonly string[], b: readonly string[]) =>
+    a.length === b.length && a.every((w, i) => w === b[i] || synonymous(w, b[i], ignoreAccents));
+  const bare = withoutArticle(e);
+  return same(t, e) || (bare !== null && same(t, bare));
+}
+
 export interface AnswerCheck {
   correct: boolean;
   /** Right apart from accents (nao for não): close, but worth pointing out. */
   accentsOnly: boolean;
+  /** The expected answer word for word (accents aside), not an article or synonym away from it. */
+  exact: boolean;
   /** Character-level diff of the typed answer against the expected answer. */
   diff: DiffPart[];
 }
@@ -57,17 +86,19 @@ function diffTokens(
 }
 
 /**
- * Checks a typed answer against the expected Portuguese. Case, punctuation and
- * spacing are ignored. `alternatives` are also accepted (the noun without its
- * article). An answer that is right except for accents is not correct, but is
- * flagged as `accentsOnly`. The diff is against the expected answer.
+ * Checks a typed answer against the expected Portuguese. Case, punctuation and spacing are
+ * ignored, and so are a leading article (Futebol é legal) and synonyms (ver / assistir, see
+ * data/synonyms.json). `alternatives` are also accepted (the noun without its article). An answer
+ * that is right except for accents is not correct, but is flagged as `accentsOnly`. `exact` says
+ * whether it was the expected answer word for word. The diff is against the expected answer.
  */
 export function checkAnswer(typed: string, expected: string, alternatives: readonly string[] = []): AnswerCheck {
   const t = normalize(typed);
   const accepted = [expected, ...alternatives].map(normalize);
-  const correct = t.length > 0 && accepted.includes(t);
-  const accentsOnly = !correct && t.length > 0 && accepted.some((a) => stripAccents(a) === stripAccents(t));
-  return { correct, accentsOnly, diff: diffTokens([...t], [...normalize(expected)]) };
+  const correct = t.length > 0 && accepted.some((a) => sameAnswer(t, a, false));
+  const accentsOnly = !correct && t.length > 0 && accepted.some((a) => sameAnswer(t, a, true));
+  const exact = t.length > 0 && stripAccents(t) === stripAccents(normalize(expected));
+  return { correct, accentsOnly, exact, diff: diffTokens([...t], [...normalize(expected)]) };
 }
 
 /** A word without surrounding punctuation, lowercased, for comparing sentence words. */

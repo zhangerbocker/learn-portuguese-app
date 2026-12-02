@@ -84,7 +84,7 @@ function TypedAnswer({
       {checked && (
         <Feedback right={right} onContinue={() => onDone(right ? 1 : 0, 1)}>
           <span className="flex flex-wrap items-center gap-1">
-            {right && result.accentsOnly ? "With accents: " : right ? "" : "Answer: "}
+            {right && result.accentsOnly ? "With accents: " : right && !result.exact ? "Also right: " : right ? "" : "Answer: "}
             <TappableText text={shown} sentence={sentence} className="font-pt text-xl" />
             <SpeakButton text={shown} label="Play the answer" />
           </span>
@@ -119,7 +119,7 @@ export function MeaningStep({ step, onDone }: { step: Extract<Step, { kind: "mea
       alternatives={step.alternatives}
       shown={step.answer}
       sentence={step.answer}
-      placeholder="Type the Portuguese"
+      placeholder="Type in Portuguese"
       onDone={onDone}
     />
   );
