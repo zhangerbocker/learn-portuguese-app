@@ -81,7 +81,7 @@ function system(level: Level, extras: ReadonlySet<string>): string {
   return `You write graded reading stories in Brazilian Portuguese for an adult English-speaking learner at CEFR ${cefr}.
 Rules:
 - Use ONLY words from the allowed vocabulary list, in any inflected form (conjugations, plurals, feminine forms, contractions like do/na/pelo), plus punctuation, numerals and these extras: ${[...extras].join(", ")}. Use only names from the extras.
-- Brazilian usage: você, a gente where natural, Brazilian vocabulary and word order.
+- Brazilian usage as spoken in São Paulo: você, a gente where natural, Brazilian vocabulary and word order. When Brazilian regions differ (vocabulary, prepositions, articles), follow São Paulo (paulistano) usage, e.g. city names without an article: em São Paulo, de Campinas.
 - Use only ${TENSES[level]}.
 - Each story has ${SENTENCES[level]} short sentences (${min}-${max} words in total): a small everyday scene with a beginning and an end, natural and warm, not a word list.
 - One sentence per entry, with its end punctuation.

@@ -21,7 +21,7 @@ export function SettingsPanel({ settings, onChange }: { settings: Settings; onCh
       <SwitchPasscode />
       <Toggle
         label="Type answers"
-        hint="Type the Portuguese on English → Português, grammar and verb cards, then check it."
+        hint="Type in Portuguese on English → Português, grammar and verb cards, then check it."
         checked={settings.typeAnswers}
         onChange={(v) => onChange({ ...settings, typeAnswers: v })}
       />

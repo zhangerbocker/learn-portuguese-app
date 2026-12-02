@@ -48,10 +48,11 @@ export const SCENARIOS: readonly Scenario[] = [
     topics: ["People & family", "Descriptions"],
   },
   {
+    // The id stays "rio" so saved conversations still load.
     id: "rio",
-    title: "Getting around Rio",
-    blurb: "Ask a local for directions and tips on a trip to Rio de Janeiro.",
-    setting: "You are a friendly local in Rio de Janeiro. The learner is a visitor asking for directions, how to get places, and what to see.",
+    title: "Getting around São Paulo",
+    blurb: "Ask a local for directions and tips on a trip to São Paulo.",
+    setting: "You are a friendly paulistano in São Paulo. The learner is a visitor asking for directions, how to get places (metrô, ônibus, a pé), and what to see.",
     topics: ["Places & directions", "Daily life & transport", "Weather & colors"],
   },
 ];
@@ -159,12 +160,13 @@ export function systemPrompt(level: Level, scenario: Scenario, allowedWords: rea
 Scenario: ${scenario.setting}
 
 Your reply:
-- Brazilian Portuguese only (você, not tu; Brazilian vocabulary and word order), 1-3 short sentences, warm and natural, usually ending with one follow-up question. Stay in the scenario.
+- Brazilian Portuguese as spoken in São Paulo only (você, not tu; Brazilian vocabulary and word order). When Brazilian regions differ (vocabulary, prepositions, articles), follow São Paulo (paulistano) usage, e.g. city names without an article: em São Paulo, de Campinas.
+- 1-3 short sentences, warm and natural, usually ending with one follow-up question. Stay in the scenario.
 - Keep to the allowed words and their inflected forms (conjugations, plurals, feminines); names, numbers and punctuation are fine. Use only the grammar a ${LEVEL_NAMES[level]} learner knows: ${LEVEL_GRAMMAR[level]}. Work in the target words when they fit naturally.
 - Never explain grammar or mention mistakes in the reply; the correction is shown separately.
 
 Checking the learner's message:
-- corrected: their message as correct, natural Brazilian Portuguese, with the smallest edits that keep their meaning. If it is already correct, or just an equally natural alternative, return it unchanged with no changes. Missing accents (nao for não, voce for você) and wrong gender or agreement are real mistakes; capitalization and final punctuation are not.
+- corrected: their message as correct, natural Brazilian Portuguese, with the smallest edits that keep their meaning. If it is already correct, or just an equally natural alternative (including everyday São Paulo usage), return it unchanged with no changes. Missing accents (nao for não, voce for você) and wrong gender or agreement are real mistakes; capitalization and final punctuation are not.
 - changes: one entry per real mistake (from, to, reason in one short English sentence).
 - gaps: wherever they typed an English word instead of a Portuguese one, give the Portuguese word. Put that word in corrected, but don't count it in changes: it is a vocabulary gap, not a mistake.
 

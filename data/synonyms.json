@@ -1,0 +1,16 @@
+{
+  "_comment": "Words that can replace each other in a typed answer (dictionary forms from words.json). Any form counts as the matching form of its partner: assisti = vi, lindas = bonitas. Keep to pairs that are interchangeable in most sentences.",
+  "groups": [
+    ["ver", "assistir"],
+    ["acabar", "terminar"],
+    ["voltar", "retornar"],
+    ["pôr", "colocar"],
+    ["mandar", "enviar"],
+    ["morar", "viver"],
+    ["bonito", "lindo"],
+    ["menino", "garoto"],
+    ["trabalho", "emprego"],
+    ["comprido", "longo"],
+    ["só", "apenas"]
+  ]
+}
